@@ -1,0 +1,59 @@
+<div class="vinyl-container">
+  <div class="vinyl" id="vinyl">
+    <div class="vinyl-center">🎵</div>
+  </div>
+  <button class="vinyl-label" id="vinylLabel">
+    Botón misterioso
+  </button>
+</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="Happy Birthday 8Bit [u4Pa-ZQLzJA].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const audio = document.getElementById('bgMusic');
+    const vinyl = document.getElementById('vinyl');
+    const label = document.getElementById('vinylLabel');
+
+    let isPlaying = false;
+
+    function updateUI() {
+      label.textContent = isPlaying
+        ? 'Pausar música de fondo'
+        : 'Botón misterioso';
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        audio.play()
+        .then(() => {
+          isPlaying = true;
+          vinyl.classList.add('playing');
+          updateUI();
+        })
+        .catch(() => {
+          isPlaying = true;
+          vinyl.classList.add('playing');
+          updateUI();
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        vinyl.classList.remove('playing');
+        updateUI();
+      }
+    }
+
+    vinyl.addEventListener('click', toggleMusic);
+    label.addEventListener('click', toggleMusic);
+
+    updateUI();
+  });
+</script>
+
+</body>
+</html>
